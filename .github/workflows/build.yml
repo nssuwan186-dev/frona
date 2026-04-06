@@ -1,6 +1,5 @@
 name: Build Rust Project
 
-# ต้องมี workflow_dispatch เพื่อให้ใช้คำสั่ง gh สั่งรันได้
 on:
   push:
     branches: [ "main" ]
@@ -11,5 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+    
     - name: Build
       run: cargo build --release
+      
+    - name: Upload Binary
+      uses: actions/upload-artifact@v4
+      with:
+        name: frona-binary
+        path: target/release/frona  # ตรวจสอบชื่อไฟล์ในโปรเจกต์คุณด้วยว่าชื่อ frona หรือเปล่า
